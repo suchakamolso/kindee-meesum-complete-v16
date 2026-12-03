@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#247a43"><meta name="description" content="กินดี มีสุ่ม แอปสุ่มเมนูอาหารสุขภาพและค้นหาจากวัตถุดิบ">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<title>กินดี มีสุ่ม</title>
+<style>
+:root{--green:#247a43;--green2:#e8f5e9;--orange:#f39a32;--cream:#fffaf0;--ink:#243329;--muted:#65756a;--line:#e4eadf}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f2 url("images/background-app.webp") center top/cover fixed no-repeat;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;font-size:17px}
+header{background:linear-gradient(120deg,rgba(228,245,229,.92),rgba(255,240,216,.92));backdrop-filter:blur(8px);padding:22px 16px 18px;text-align:center;border-bottom:1px solid var(--line)}
+.logo{font-size:42px}h1{margin:0;color:var(--green);font-size:32px}header p{margin:4px 0;color:#526c57}
+main{max-width:760px;margin:auto;padding:14px 14px 92px}.nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+button,.nav button{border:0;border-radius:15px;padding:13px 10px;font:inherit;font-weight:700;cursor:pointer}
+.nav button{background:#fff;border:1px solid var(--line);font-size:13px;color:var(--green);padding:11px 5px;white-space:nowrap}.nav button.active{background:var(--green);color:white}
+.panel{background:rgba(255,255,255,.94);backdrop-filter:blur(7px);border:1px solid var(--line);border-radius:22px;padding:17px;margin:12px 0;box-shadow:0 3px 12px #244d2b0b}
+h2{font-size:23px;color:var(--green);margin:0 0 10px}h3{margin:0 0 7px;font-size:21px}
+.sub{color:var(--muted);font-size:15px}.hero{text-align:center;background:linear-gradient(140deg,#e8f5e9,#fff2dc)}
+.big{width:100%;background:var(--orange);color:#422b0d;font-size:23px;padding:18px;border-radius:18px;margin-top:12px}
+.secondary{background:#e8f5e9;color:var(--green)}.outline{background:#fff;border:1px solid var(--line);color:var(--green)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tile{background:#f7fbf5;border:1px solid var(--line);border-radius:17px;padding:16px;text-align:left;color:var(--green);min-height:95px}
+input{width:100%;padding:15px;border:1px solid #cbd9ca;border-radius:14px;font:inherit;font-size:17px;margin:6px 0 12px}
+.item{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:15px;padding:12px;margin:8px 0;background:white}
+.foodicon{width:88px;height:76px;flex:0 0 88px;border-radius:14px;background:#edf6e9;overflow:hidden}.foodicon img{width:100%;height:100%;object-fit:cover}
+.item button{margin-left:auto;background:#e8f5e9;color:var(--green);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tag{display:inline-block;background:#e8f5e9;color:#246c3b;border-radius:99px;padding:5px 10px;font-size:13px;margin:2px}
+.recipe{background:#fff8e9;border-radius:16px;padding:14px;margin:10px 0}.recipe p{line-height:1.65;margin:6px 0}
+/* Recipe detail v2 */
+.detail-hero{position:relative;margin:12px 0 16px;border-radius:22px;overflow:hidden;background:#edf5e9}
+.detail-hero img{display:block;width:100%;height:245px;object-fit:cover}
+.detail-hero:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(20,39,23,.56));pointer-events:none}
+.detail-heading{position:relative;margin-top:-54px;padding:0 16px 16px;color:#fff;z-index:1;text-shadow:0 1px 5px #20332666}
+.detail-heading h2{font-size:26px;color:#fff;margin:8px 0 4px}
+.detail-kicker{display:inline-flex;background:#fff3dc;color:#77501d;border-radius:99px;padding:5px 11px;font-size:13px;font-weight:700;text-shadow:none}
+.sodium-card{display:flex;align-items:center;gap:13px;background:#eaf5e8;border:1px solid #d7e9d4;border-radius:18px;padding:15px;margin:12px 0}
+.sodium-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:15px;background:#fff;font-size:25px;flex:0 0 46px}
+.sodium-value{font-size:23px;font-weight:800;color:#236d3b;line-height:1.2}
+.detail-section{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0}
+.section-title{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:#286c3d;font-size:19px;font-weight:800}
+.section-icon{width:35px;height:35px;display:grid;place-items:center;background:#edf6e9;border-radius:12px;font-size:19px}
+.ingredient-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ingredient-list li{display:flex;flex-direction:column;gap:8px;padding:9px;background:#f8faf6;border:1px solid #edf1e9;border-radius:15px;line-height:1.45;min-width:0}
+.ingredient-photo{display:block;width:100%;aspect-ratio:1/1;border:0;padding:0;border-radius:11px;overflow:hidden;background:#fff;cursor:zoom-in}
+.ingredient-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.ingredient-photo-missing{display:flex;align-items:center;justify-content:center;cursor:default;background:linear-gradient(135deg,#f4f0e4,#e9efe4);color:#738274;font-size:12px;text-align:center;padding:8px;border:1px dashed #bdcbbd}
+.ingredient-name{font-size:14px;font-weight:650;color:#314538;overflow-wrap:anywhere}
+.ingredient-hint{font-size:11px;color:#7b897e;font-weight:500}
+.lightbox{position:fixed;inset:0;background:rgba(17,34,22,.86);z-index:50;display:none;align-items:center;justify-content:center;padding:22px}
+.lightbox.open{display:flex}.lightbox img{max-width:min(90vw,560px);max-height:75vh;object-fit:contain;border-radius:18px;background:#fff}
+.lightbox button{position:absolute;top:18px;right:18px;background:#fff;color:#23452d;border-radius:50%;width:44px;height:44px;padding:0;font-size:22px}
+@media(max-width:360px){.ingredient-list{grid-template-columns:1fr 1fr}.ingredient-name{font-size:13px}}
+.method-list{list-style:none;counter-reset:step;padding:0;margin:0;display:grid;gap:11px}
+.method-list li{counter-increment:step;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;line-height:1.6}
+.method-list li:before{content:counter(step);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e9f4e8;color:#246b3b;font-weight:800;font-size:14px}
+.method-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.method-card{border:1px solid #e5ecdf;border-radius:16px;overflow:hidden;background:#fbfcf8;min-width:0}.method-card button{display:block;width:100%;padding:0;border-radius:0;background:#eef5e9;overflow:hidden}.method-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.method-copy{padding:10px;line-height:1.55;font-size:14px}.method-number{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#247a43;color:#fff;font-weight:800;margin-right:5px}.method-note{font-size:12px;color:#748174;margin:0 0 10px}
+@media(min-width:650px){.method-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.source-note{background:#fff9ed;border-left:3px solid #e8a044;padding:10px 12px;border-radius:8px;color:#766345;font-size:13px;line-height:1.55}
+.detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.detail-actions button{margin:0;font-size:15px}
+@media(min-width:650px){.detail-hero img{height:320px}.ingredient-list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.heart{background:#fff0f0;color:#a33}.note{font-size:13px;color:#66746a;line-height:1.6}
+
+.health-tabs{margin:10px 0;gap:7px}.health-tabs button{font-size:13px;padding:9px 11px}.health-shortcuts{margin-top:14px}.health-shortcuts .tile{min-height:78px;text-align:center}.health-panel .panel{margin-top:10px}.health-panel p,.health-panel li{line-height:1.7}.health-panel ol,.health-panel ul{padding-left:22px}.exercise-timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.exercise-timeline>div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:5px}.exercise-timeline b{font-size:20px;color:var(--green)}.exercise-timeline span{font-weight:750;font-size:14px}.exercise-timeline small{font-size:12px;color:var(--muted);line-height:1.5}.exercise-emoji{font-size:36px;margin-bottom:7px}.exercise-library .recipe{margin:0}.health-shortcuts .tile{font-size:16px}
+
+/* video library */
+.video-card{border:1px solid var(--line);background:#fff;border-radius:15px;padding:12px;margin:10px 0}.video-frame{position:relative;width:100%;aspect-ratio:16/9;background:#17251d;border-radius:11px;overflow:hidden;margin:8px 0}.video-frame iframe{width:100%;height:100%;border:0}.video-placeholder{display:flex;align-items:center;justify-content:center;height:100%;color:#fff;text-align:center;padding:18px}.video-placeholder span{font-size:42px;display:block}.video-card p{margin:5px 0;color:var(--muted);font-size:13px}
+@media(max-width:420px){.exercise-timeline{grid-template-columns:1fr}.health-tabs{display:grid;grid-template-columns:repeat(3,1fr)}.health-tabs button{font-size:12px;padding:9px 4px}}
+
+.hidden{display:none}.footer{text-align:center;color:#718071;font-size:13px;padding:18px}
+@media(min-width:650px){main{padding-top:22px}.grid{grid-template-columns:repeat(4,1fr)}}
+
+.health-infographic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}.health-info-card{padding:0;overflow:hidden;border:1px solid #dfe9d9;background:#fff;border-radius:18px;text-align:left;color:var(--ink);box-shadow:0 3px 12px #244d2b0b}.health-info-card img{width:100%;display:block;aspect-ratio:3/4;object-fit:contain;background:#fffdf7;padding:5px}.health-info-card span{display:block;padding:10px 12px;font-weight:800;color:var(--green)}.health-poster-main{width:100%;max-width:980px;margin:14px auto 18px;box-shadow:0 8px 24px #244d2b12}.health-poster{width:100%;height:auto;max-height:none;display:block;object-fit:contain;object-position:center;border-radius:18px;border:1px solid #dfe9d9;margin:10px 0 14px;background:#fffdf7;cursor:zoom-in}.exercise-demo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.exercise-demo{background:#f1f7ed;border-radius:16px;padding:12px;border:1px solid #dce9d6}.exercise-demo b{color:#246d3d}.exercise-demo p{font-size:14px;margin:6px 0;line-height:1.55}.health-detail-back{margin:4px 0 12px}
+@media(max-width:420px){.health-infographic-grid{grid-template-columns:1fr 1fr}.exercise-demo-grid{grid-template-columns:1fr}}
+
+
+/* Illustrated home refresh */
+.home-brand{text-align:center;padding:10px 8px 18px}
+.brand-mark{font-size:clamp(34px,7vw,48px);font-weight:950;letter-spacing:-1.5px;color:#244d38;text-shadow:0 3px 0 #fff}
+.brand-mark span{color:#e56e53}
+.home-brand p{margin:4px 0;color:#68766b;font-weight:600}
+.fortune-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;overflow:hidden;min-height:190px;padding:20px 22px;border-radius:28px;background:linear-gradient(120deg,#fff1d4,#f7e6b9 58%,#e9f0d7);border:1px solid #fff;box-shadow:0 10px 25px #365a3212}
+.fortune-copy{position:relative;z-index:1;max-width:60%}
+.fortune-copy .eyebrow{font-size:10px;letter-spacing:1.3px;color:#9b7b3b;font-weight:800}
+.fortune-copy h2{font-size:clamp(21px,4vw,29px);margin:7px 0;color:#27543a}
+.fortune-copy p{font-size:13px;line-height:1.55;color:#6b705e;margin:0 0 13px}
+.fortune-copy .big{padding:12px 22px;border-radius:28px;background:#e66c54;color:#fff;font-weight:800;box-shadow:0 4px 0 #b94e3d}
+.fortune-hero>img{width:39%;max-width:230px;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 8px 8px #75552b22)}
+.home-shortcuts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:17px 0 22px}
+.home-tile{min-width:0;min-height:145px;border:1px solid #fff;border-radius:22px;padding:12px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:#34483a;background:#f9f3ed;box-shadow:0 5px 15px #435c3210}
+.home-tile img{width:76px;height:76px;object-fit:contain;display:block}
+.home-tile b{font-size:14px;margin-top:2px}
+.home-tile span{font-size:12px;color:#718072}
+.tile-menu{background:#f1f5e9}.tile-search{background:#eaf4f7}.tile-book{background:#fff3e8}.tile-health{background:#f0f1fa}.tile-video{background:#f8edf0}
+.daily-heading{display:flex;align-items:baseline;justify-content:space-between;margin:8px 3px 10px;color:#28563b;font-weight:900;font-size:18px}
+.daily-heading small{font-size:10px;color:#839080;font-weight:500}
+.daily-card{border-radius:22px;overflow:hidden;background:rgba(255,255,255,.94);border:1px solid #e7eddf;box-shadow:0 6px 20px #314d2b10}
+.daily-card .item{border:0;margin:0;padding:12px}
+.daily-card .foodicon img{width:100px;height:90px;object-fit:cover;border-radius:16px}
+.nav button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px}
+.nav-img{width:27px;height:27px;object-fit:contain;display:block;filter:saturate(.9)}
+.nav button.active .nav-img{transform:scale(1.08)}
+@media(max-width:420px){.fortune-hero{min-height:165px;padding:15px}.fortune-copy{max-width:62%}.fortune-hero>img{width:37%}.home-tile{min-height:125px}.home-tile img{width:65px;height:65px}.home-shortcuts{gap:7px}}
+
+#mainNav.home-nav-hidden{display:flex}
+#home .fortune-hero{min-height:250px;padding:26px 28px}
+#home .fortune-copy{max-width:58%}
+#home .fortune-hero>img{width:42%;max-height:230px;object-fit:contain;filter:drop-shadow(0 8px 10px #775b2830)}
+#home .home-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:18px}
+#home #result{margin:14px 0 18px}
+.shake-stage{display:flex;align-items:center;justify-content:center;gap:18px;padding:18px;background:linear-gradient(135deg,#fff4db,#edf3df);border-radius:20px}
+.shake-cylinder{position:relative;width:104px;height:150px;border:8px solid #a96832;border-top-width:12px;border-radius:22px 22px 30px 30px;background:linear-gradient(90deg,#d49a53,#f4d18a 45%,#bb7b39);box-shadow:inset 0 0 0 4px #f7dfad,0 8px 14px #7a552522;transform-origin:50% 15%;animation:shakeCylinder .22s infinite alternate}
+.shake-cylinder:before{content:"";position:absolute;left:20px;top:-22px;width:48px;height:18px;border-radius:7px;background:#8e522b;border:4px solid #d49a53}
+.shake-stick{position:absolute;bottom:30px;left:30px;width:7px;height:112px;border-radius:5px;background:linear-gradient(#c94f3f 0 15%,#f5d58c 15%);transform:rotate(-17deg);box-shadow:18px -4px 0 #e7c27a,36px 4px 0 #d9a85e,-12px 12px 0 #e6c17e}
+@keyframes shakeCylinder{from{transform:rotate(-9deg) translateY(-3px)}to{transform:rotate(9deg) translateY(3px)}}
+@media(max-width:600px){#home .fortune-hero{min-height:210px;padding:18px}#home .fortune-hero>img{width:40%}#home .home-shortcuts{gap:8px}.shake-stage{gap:10px}}
+
+
+/* V8 visual refresh: large interactive fortune cylinder, clear hierarchy */
+.app-header{padding:12px 14px 8px;background:linear-gradient(115deg,#eaf6e8,#fff0d7);border:0}.app-header .logo{font-size:30px}.app-header h1{font-size:27px}.app-header p{font-size:14px;margin:2px 0 6px}
+main{max-width:760px;padding-top:8px}.fortune-hero-v8{display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;padding:22px 18px 18px;border-radius:28px;background:radial-gradient(circle at 50% 42%,#fff8e7 0,#f9f0d9 48%,#e7f3e5 100%);border:1px solid #eadfc7;box-shadow:0 12px 30px #4a673012;overflow:hidden;margin:12px 0 14px}.fortune-hero-v8 .fortune-copy{max-width:520px}.fortune-hero-v8 .fortune-copy h2{font-size:clamp(25px,5vw,34px);margin:5px 0;color:#286b42}.fortune-hero-v8 .fortune-copy p{font-size:15px;color:#647466;margin:0}.fortune-art-button{width:min(100%,440px);height:clamp(260px,68vw,430px);padding:0!important;border:0!important;background:transparent!important;display:grid;place-items:center;cursor:pointer;filter:drop-shadow(0 14px 13px #684b2825)}.fortune-art-button img{height:100%;width:100%;object-fit:contain;display:block}.fortune-shake-btn{max-width:420px;margin:0;background:linear-gradient(110deg,#f6a13c,#ed754f);color:#fff;box-shadow:0 5px 0 #d7653d;font-size:22px}.fortune-caption{font-size:12px;color:#8a806d;margin:3px 0 0}.home-shortcuts-v8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin:16px 0}.home-shortcuts-v8 .home-tile{min-height:154px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:19px;padding:12px;background:#fff;border:1px solid #e7eadf;box-shadow:0 3px 12px #253b2508}.home-shortcuts-v8 .home-tile img{width:94px;height:94px;object-fit:contain;margin-bottom:5px}.home-shortcuts-v8 .home-tile b{font-size:17px;color:#285f3d}.home-shortcuts-v8 .home-tile span{font-size:13px;color:#718072}.nav button{display:flex;flex-direction:column;align-items:center;gap:4px;white-space:normal}.nav-img{width:30px;height:30px;object-fit:contain}.shake-stage{display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px}.shake-cylinder{width:210px;height:230px;position:relative;border-radius:24px 24px 42px 42px;background:linear-gradient(90deg,#a65d25,#e6ad58 18%,#f4ce7f 50%,#c47b37 84%,#8b4d25);border:8px solid #92532e;box-shadow:inset 0 0 0 5px #f6d18a,0 14px 22px #5b3b2433;transform-origin:50% 15%;animation:shakeCup .55s ease-in-out infinite alternate}.shake-cylinder:before{content:"";position:absolute;left:-13px;right:-13px;top:-14px;height:26px;border-radius:50%;background:linear-gradient(#f8d58b,#a9632d);border:5px solid #8d4d29}.shake-stick{position:absolute;bottom:82%;left:23%;width:15px;height:120px;border-radius:10px 10px 3px 3px;background:linear-gradient(90deg,#b96d35,#ffe0a0,#bb7439);transform:rotate(-18deg);animation:stickMove .4s ease-in-out infinite alternate}.stick-two{left:40%;height:145px;transform:rotate(-7deg);animation-delay:.08s}.stick-three{left:58%;height:132px;transform:rotate(8deg);animation-delay:.16s}.stick-four{left:74%;height:112px;transform:rotate(19deg);animation-delay:.22s}.stick-five{left:50%;height:155px;transform:rotate(1deg);animation-delay:.12s}@keyframes shakeCup{from{transform:rotate(-5deg) translateX(-5px)}to{transform:rotate(5deg) translateX(5px)}}@keyframes stickMove{from{translate:0 -3px}to{translate:0 6px}}
+@media(min-width:650px){.home-shortcuts-v8{grid-template-columns:repeat(3,minmax(0,1fr))}.fortune-art-button{height:410px}}
+
+
+/* V10: full illustrated fortune cylinder animation */
+.shake-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:18px 12px 22px;border-radius:24px;background:radial-gradient(ellipse at 50% 42%,#fff9e9 0,#f8efd9 62%,#e8f1e4 100%);overflow:hidden}
+.shake-stage .shake-art{width:min(82vw,390px);height:clamp(290px,76vw,430px);display:grid;place-items:center;transform-origin:50% 72%;animation:fortuneArtworkShake .24s ease-in-out infinite alternate;filter:drop-shadow(0 14px 16px #694b2830)}
+.shake-stage .shake-art img{display:block;width:100%;height:100%;object-fit:contain}
+.shake-stage h3{color:#286b42;font-size:22px;margin:0}.shake-stage .sub{margin:0;color:#8a7656}
+@keyframes fortuneArtworkShake{from{transform:rotate(-7deg) translate(-5px,-2px)}to{transform:rotate(7deg) translate(5px,2px)}}
+.fortune-art-button:active{transform:scale(.98)}
+.health-info-card{cursor:zoom-in}.health-poster:active{transform:scale(.995)}
+@media(prefers-reduced-motion:reduce){.shake-stage .shake-art{animation:none}}
+
+
+.home-shortcuts-v8 .home-tile{transition:transform .18s ease,box-shadow .18s ease;border:1px solid #e8e3d6;cursor:pointer}
+.home-shortcuts-v8 .home-tile:active{transform:scale(.97)}
+.home-shortcuts-v8 .tile-menu{background:linear-gradient(145deg,#fff5df,#fff)}
+.home-shortcuts-v8 .tile-search{background:linear-gradient(145deg,#eaf6e7,#fff)}
+.home-shortcuts-v8 .tile-book{background:linear-gradient(145deg,#fff0e8,#fff)}
+.home-shortcuts-v8 .tile-favs{background:linear-gradient(145deg,#fff0f3,#fff)}
+.home-shortcuts-v8 .tile-health{background:linear-gradient(145deg,#edf3ff,#fff)}
+@media(max-width:600px){.home-shortcuts-v8 .home-tile{min-height:138px}.home-shortcuts-v8 .home-tile img{width:82px;height:82px}}
+
+/* V13 navigation + fortune result polish */
+.header-note{font-size:12px;color:#6c806e;margin-top:5px;font-weight:650}
+body{padding-bottom:84px}
+#mainNav{position:fixed;z-index:50;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);margin:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:rgba(255,255,255,.93);border:1px solid #e7eadf;border-bottom:0;border-radius:20px 20px 0 0;box-shadow:0 -8px 28px #263b251a;backdrop-filter:blur(12px)}
+#mainNav button{min-width:0;border:0;border-radius:13px;padding:6px 2px;background:transparent;color:#6c796d;font-size:11px;line-height:1.15}
+#mainNav button.active{background:linear-gradient(145deg,#e5f5df,#fff1d9);color:#236b40}
+#mainNav .nav-img{width:31px;height:31px}
+main{padding-bottom:112px}
+#result.result-pop{position:fixed;z-index:100;inset:12px 12px 96px;max-width:620px;margin:auto;overflow:auto;background:#fffdf6;border:2px solid #f2d9a5;border-radius:26px;padding:18px;box-shadow:0 18px 70px #18351e66}
+#result.result-pop:before{content:"";position:fixed;inset:0;background:#17251d88;z-index:-1}
+.result-close{position:sticky;top:0;float:right;border:0;border-radius:50%;width:38px;height:38px;background:#fff0df;color:#a64d30;font-size:24px;font-weight:900}
+#result .shake-art{width:min(78vw,340px);height:clamp(260px,55vh,390px)}
+#result .shake-art img{width:100%;height:100%;object-fit:contain}
+#result .result-food{width:100%;max-height:240px;object-fit:cover;border-radius:20px;border:4px solid #fff;box-shadow:0 8px 22px #53633a22}
+@media(min-width:760px){#mainNav{bottom:12px;border-radius:22px;border-bottom:1px solid #e7eadf}body{padding-bottom:0}}
+
+
+/* V14 fresh garden backdrop and clearer glass surfaces */
+body{background-color:#f7f4df;background-attachment:fixed}
+header.app-header{position:relative;isolation:isolate;background:linear-gradient(115deg,rgba(232,249,220,.88),rgba(255,239,211,.88));border-bottom:1px solid rgba(255,255,255,.8)}
+header.app-header:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 8% 18%,#ffffff99 0 3px,transparent 4px),radial-gradient(circle at 90% 70%,#fff8 0 4px,transparent 5px);pointer-events:none}
+#home .fortune-hero-v8,#home .home-tile,#home .daily-card{backdrop-filter:blur(8px)}
+#home .fortune-hero-v8{border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(52,91,42,.15)}
+#home .home-shortcuts-v8 .home-tile{box-shadow:0 8px 22px rgba(52,91,42,.12);border:1px solid rgba(255,255,255,.9)}
+#home .daily-heading{background:rgba(255,255,255,.82);border-radius:16px;padding:10px 14px}
+#detailContent .detail-section,#search .panel,#all .panel,#favs .panel,#health>.panel{background:rgba(255,255,255,.95)}
+
+/* V15: colourful navigation, vivid shortcut cards, and text-only recipe details */
+#mainNav{background:linear-gradient(115deg,rgba(255,255,255,.97),rgba(255,248,225,.97));border:1px solid rgba(255,255,255,.98);box-shadow:0 -10px 30px rgba(55,94,43,.18)}
+#mainNav button{border-radius:16px;color:#49624d;font-weight:800;transition:transform .18s,background .18s,box-shadow .18s}
+#mainNav button:nth-child(1) .nav-img{filter:drop-shadow(0 3px 3px #d8a83b66)}
+#mainNav button:nth-child(2) .nav-img{filter:drop-shadow(0 3px 3px #4a9bdb66)}
+#mainNav button:nth-child(3) .nav-img{filter:drop-shadow(0 3px 3px #e49a3b66)}
+#mainNav button:nth-child(4) .nav-img{filter:drop-shadow(0 3px 3px #e4779b66)}
+#mainNav button:nth-child(5) .nav-img{filter:drop-shadow(0 3px 3px #67a96d66)}
+#mainNav button.active{color:#fff;background:linear-gradient(145deg,#2d9b55,#1f7042);box-shadow:0 5px 14px #247a4355;transform:translateY(-3px)}
+#mainNav button:not(.active):active{transform:scale(.94)}
+#mainNav .nav-img{width:35px;height:35px;object-fit:contain}
+.home-shortcuts-v8 .home-tile{position:relative;isolation:isolate;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border-radius:23px;padding:13px 8px;overflow:hidden;box-shadow:0 9px 20px rgba(47,77,39,.12)}
+.home-shortcuts-v8 .home-tile:before{content:"";position:absolute;inset:0;z-index:-1;background:url('images/home/leafy-decor.webp') center/cover;opacity:.16;mix-blend-mode:multiply}
+.home-shortcuts-v8 .home-tile img{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 5px 5px #334b2830)}
+.home-shortcuts-v8 .home-tile b{font-size:17px;line-height:1.25;color:#294735}
+.home-shortcuts-v8 .home-tile span{font-size:13px;color:#60745d;font-weight:650}
+.home-shortcuts-v8 .tile-menu{background:linear-gradient(145deg,#ffe6a8,#fff7df 70%,#f8d48d)}
+.home-shortcuts-v8 .tile-search{background:linear-gradient(145deg,#c9eddf,#effbf1 70%,#b9e6d0)}
+.home-shortcuts-v8 .tile-book{background:linear-gradient(145deg,#ffd8c3,#fff0e6 70%,#f8c7a8)}
+.home-shortcuts-v8 .tile-favs{background:linear-gradient(145deg,#ffd7e2,#fff0f4 70%,#f8c4d4)}
+.home-shortcuts-v8 .tile-health{background:linear-gradient(145deg,#dce6ff,#f1f3ff 70%,#cbd9ff)}
+.fortune-hero-v8{background:linear-gradient(145deg,rgba(255,249,226,.96),rgba(228,247,220,.95),rgba(255,232,207,.94));border:1px solid #fff;box-shadow:0 14px 34px rgba(52,91,42,.16)}
+#detailContent .detail-hero{box-shadow:0 12px 28px rgba(35,74,43,.16);border:4px solid #fff}
+#detailContent .detail-section{background:linear-gradient(145deg,#fffefa,#f5fbf2);border-color:#e3eddc;box-shadow:0 6px 18px rgba(43,78,45,.07)}
+.ingredient-text-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.ingredient-text-list li{display:flex;align-items:flex-start;gap:8px;padding:11px 12px;border-radius:13px;background:linear-gradient(135deg,#f1f8eb,#fff);border:1px solid #e5eedf;line-height:1.5;font-size:15px}
+.ingredient-bullet{color:#e28b31;font-weight:900;flex:0 0 auto}
+.method-detail .method-list{gap:12px}
+.method-detail .method-list li{background:#fff;border:1px solid #e8eee3;border-radius:14px;padding:10px 12px 10px 8px;line-height:1.65}
+.method-detail .method-list li:before{background:linear-gradient(145deg,#f39a32,#f7c86b);color:#fff;box-shadow:0 2px 5px #c7863044}
+@media(max-width:420px){.home-shortcuts-v8 .home-tile{min-height:132px}.home-shortcuts-v8 .home-tile img{width:72px;height:72px}.ingredient-text-list{grid-template-columns:1fr 1fr}#mainNav .nav-img{width:31px;height:31px}}
+
+
+/* v16: text-first health detail panels */
+.health-panel>.panel{background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,250,239,.98));border:1px solid #dce8d4;border-radius:22px;box-shadow:0 10px 28px rgba(40,86,49,.09);padding:clamp(16px,3vw,26px)}
+.health-panel>.panel>h2{color:#246b43;font-size:clamp(21px,3vw,28px);margin:2px 0 10px}
+.health-panel>.panel>.recipe,.health-panel .recipe{background:linear-gradient(135deg,#fff8e9,#f1f8ed);border:1px solid #e6e9d4;border-radius:17px;padding:15px 17px;margin:13px 0;box-shadow:0 4px 12px rgba(72,91,49,.05)}
+.health-panel>.panel p,.health-panel>.panel li{line-height:1.8}
+.health-tabs{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0}
+.health-tabs button{border:1px solid #d7e5d1;border-radius:14px;background:linear-gradient(135deg,#f1f8ed,#fff5e8);color:#315d3c;font-weight:800;padding:11px 15px;box-shadow:0 3px 9px rgba(47,89,49,.06)}
+.health-tabs button.active{background:linear-gradient(135deg,#26865a,#58ae79);color:#fff;border-color:#26865a}
+@media(max-width:520px){.health-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.health-tabs button{width:100%}}
+
+</style>
+</head>
+<body>
+<header class="app-header"><div class="logo">🥗🍊</div><h1>กินดี มีสุ่ม</h1><p>เลือกกินอย่างฉลาด เพื่อสุขภาพที่ดี ♡</p><div class="header-note">50 เมนูสุขภาพ • ค้นหาจากวัตถุดิบ • สุ่มเมนูได้ทุกวัน</div></header>
+<main>
+<nav class="nav" id="mainNav">
+<button class="active" data-page="home"><img class="nav-img" src="images/home/fortune.webp" alt="">หน้าหลัก</button>
+<button data-page="search"><img class="nav-img" src="images/home/ingredient-search.webp" alt="">ค้นหา</button>
+<button data-page="all"><img class="nav-img" src="images/home/healthy-menu.webp" alt="">เมนู</button>
+<button data-page="favs"><img class="nav-img" src="images/home/recipe-book.webp" alt="">โปรด</button>
+<button data-page="health"><img class="nav-img" src="images/home/exercise.webp" alt="">สุขภาพ</button>
+</nav>
+<div style="text-align:right;margin:4px 0 10px"><button class="outline" style="font-size:13px;padding:8px 12px" data-goto="admin">⚙️ ผู้ดูแลระบบ</button></div>
+<section id="home">
+<div id="result" class="panel hidden"></div>
+<div class="fortune-hero fortune-hero-v8">
+  <div class="fortune-copy"><span class="eyebrow">HEALTHY MENU • DAILY PICK</span><h2>เซียมซีเมนูสุขภาพ</h2><p>ตั้งใจอธิษฐาน แล้วกดเขย่ากระบอกเซียมซี เพื่อลุ้นเมนูสุขภาพประจำวัน</p></div>
+  <button class="fortune-art-button" id="fortuneArtBtn" aria-label="กดเขย่าเซียมซี"><img src="images/home/fortune-grand.png" alt="กระบอกเซียมซีไม้ไผ่ขนาดใหญ่พร้อมไม้เซียมซี"></button>
+  <button class="big fortune-shake-btn" id="randomBtn">เขย่าเซียมซี <span>✦</span></button>
+  <p class="fortune-caption">แตะที่กระบอกหรือปุ่ม เพื่อเริ่มสุ่มเมนู</p>
+</div>
+<div class="home-shortcuts home-shortcuts-v8">
+  <button class="home-tile tile-menu" data-goto="all"><img src="images/home/healthy-menu-illustration.webp" alt=""><b>เมนูอาหาร</b><span>สุขภาพ</span></button>
+  <button class="home-tile tile-search" data-goto="search"><img src="images/home/ingredient-search-illustration.webp" alt=""><b>ค้นหาจาก</b><span>วัตถุดิบ</span></button>
+  <button class="home-tile tile-book" data-goto="all"><img src="images/home/recipe-book-illustration.webp" alt=""><b>สูตรอาหาร</b><span>และวิธีทำ</span></button>
+  <button class="home-tile tile-favs" data-goto="favs"><img src="images/home/favorites-illustration.webp" alt=""><b>รายการโปรด</b><span>เมนูที่บันทึกไว้</span></button>
+  <button class="home-tile tile-health" data-goto="health"><img src="images/home/health-illustration.webp" alt=""><b>3 อ. 3 ล.</b><span>ความรู้สุขภาพ</span></button>
+</div>
+<div class="daily-heading"><span>เมนูแนะนำวันนี้</span><small>เปลี่ยนเมนูอัตโนมัติทุกวัน</small></div>
+<div id="dailyRecommendation" class="daily-card"></div>
+</section>
+<section id="search" class="hidden"><div class="panel"><h2>🧺 มีอะไรในตู้เย็น?</h2><p class="sub">พิมพ์วัตถุดิบหรือชื่อเมนู เช่น ไข่ ปลา ฟักทอง ผัก</p><input id="searchInput" placeholder="ค้นหาวัตถุดิบหรือชื่อเมนู"><div id="searchResults"></div></div></section>
+<section id="all" class="hidden"><div class="panel"><h2>📖 คลังเมนูสุขภาพ 50 เมนู</h2><input id="allInput" placeholder="ค้นหาชื่อเมนูหรือวัตถุดิบ"><div id="allResults"></div></div></section>
+<section id="favs" class="hidden"><div class="panel"><h2>❤️ เมนูโปรดของฉัน</h2><div id="favResults"></div></div></section>
+<section id="health" class="hidden">
+<div class="panel hero"><span class="tag">ความรู้สุขภาพสำหรับทุกวัย</span><h2>สุขภาพดีตามหลัก 3 อ. 3 ล.</h2><p class="sub">อินโฟกราฟิกภาพรวมฉบับเดียว อ่านและขยายดูได้ทั้งภาพ</p><img class="health-poster health-poster-main" src="images/health/3a3l-complete.webp" alt="อินโฟกราฟิกแนวทางสุขภาพดี 3 อ. 3 ล." data-zoom="images/health/3a3l-complete.webp"></div>
+<div class="health-tabs row"><button class="secondary" data-health-tab="food">อาหาร</button><button class="secondary" data-health-tab="exercise">ออกกำลังกาย</button><button class="secondary" data-health-tab="emotion">อารมณ์</button><button class="secondary" data-health-tab="weight">ลดอ้วน</button><button class="secondary" data-health-tab="alcohol">ลดสุรา</button><button class="secondary" data-health-tab="smoking">ลดบุหรี่</button><button class="secondary" data-health-tab="videos">วิดีโอ</button></div>
+<div id="health-food" class="health-panel">
+ <div class="panel"> <h2>🥗 อ. อาหาร</h2><p>คู่มือแนะนำให้กินอาหารครบ 5 หมู่ เลือกให้หลากหลาย ไม่ซ้ำซาก และกินในปริมาณเหมาะสมกับพลังงานที่ใช้ เน้น “ลดหวาน มัน เค็ม ปรุงสุก สะอาด”</p>
+ <div class="grid"><div class="recipe"><h3>🍬 ลดหวาน</h3><p>ระวังน้ำตาลจากขนม เครื่องดื่มรสหวาน น้ำอัดลม ชาและกาแฟปรุงหวาน เลือกน้ำเปล่าและผลไม้แทนขนมหวานบ่อย ๆ</p></div><div class="recipe"><h3>🍳 ลดมัน</h3><p>ลดอาหารทอดและอาหารที่มีไขมันสูง ใช้น้ำมันเท่าที่จำเป็น และเลือกวิธีต้ม นึ่ง ย่าง หรือตุ๋นแทนการทอด</p></div><div class="recipe"><h3>🧂 ลดเค็ม</h3><p>ลดการเติมน้ำปลา ซีอิ๊ว และซอสต่าง ๆ ระวังบะหมี่กึ่งสำเร็จรูป ขนมขบเคี้ยว ไส้กรอก ลูกชิ้น อาหารกระป๋องและอาหารสำเร็จรูป</p></div><div class="recipe"><h3>🥬 เลือกให้หลากหลาย</h3><p>กินอาหารครบ 5 หมู่ เพิ่มผักและอาหารที่มีกากใย เลือกวัตถุดิบสดใหม่และปรุงให้สุกสะอาด</p></div></div>
+ <div class="recipe"><h3>ฝึกพฤติกรรมการกิน</h3><ol><li>รับประทานอาหารเช้าเป็นประจำ</li><li>ดื่มน้ำเปล่าให้เพียงพอเป็นนิสัย</li><li>เรียนรู้ปริมาณพลังงานของอาหารที่รับประทานบ่อย</li><li>ฝึกทำอาหารเองเพื่อควบคุมส่วนผสมและวิธีปรุง</li><li>รับประทานในบรรยากาศสงบ ลดสิ่งรบกวน เช่น หน้าจอ</li><li>ค่อย ๆ ฝึกกินผักหรืออาหารที่ไม่คุ้นเคย</li></ol></div>
+ <p class="source-note">อ้างอิงคู่มือฯ หน้า 8–18 (หัวข้อ อ.อาหาร) เนื้อหานี้เป็นการสรุปเพื่อการเรียนรู้ ไม่ใช่แผนอาหารเฉพาะโรค</p></div>
+</div>
+<div id="health-exercise" class="health-panel hidden">
+ <div class="panel"> <h2>🚶 อ. ออกกำลังกาย</h2><p>เลือกกิจกรรมให้เหมาะกับวัย อาชีพ และสภาพร่างกาย ทำอย่างสม่ำเสมอและค่อย ๆ เพิ่มตามความสามารถ</p>
+ <div class="recipe"><h3>⏱️ โครงสร้างการออกกำลังกายตามคู่มือ</h3><div class="exercise-timeline"><div><b>5 นาที</b><span>อบอุ่นร่างกาย</span><small>เดินช้า ๆ วิ่งเหยาะเบา ๆ และยืดเหยียด</small></div><div><b>15–20 นาที</b><span>ช่วงออกกำลังกายหลัก</span><small>เดินเร็ว เต้นแอโรบิก ว่ายน้ำ ปั่นจักรยาน หรือทำสวน</small></div><div><b>5 นาที</b><span>ผ่อนคลาย</span><small>ลดความเร็วลง เดินช้า ๆ และยืดเหยียด</small></div></div></div>
+ <div class="recipe"><h3>📅 ความถี่และการฝึกแต่ละด้าน</h3><ul><li>แอโรบิกระดับปานกลาง: สะสมเฉลี่ยวันละ 30 นาที สัปดาห์ละ 5 วัน หรือวันละ 50 นาที สัปดาห์ละ 3 วัน</li><li>กิจกรรมระดับหนัก/หนักมาก: อย่างน้อย 75 นาทีต่อสัปดาห์</li><li>ฝึกความแข็งแรงกล้ามเนื้อหลัก: อย่างน้อย 3 วันต่อสัปดาห์ ทำ 3 เซต เซตละ 8–12 ครั้ง พักระหว่างเซต 1 นาที</li><li>ฝึกความยืดหยุ่น: อย่างน้อย 3 วันต่อสัปดาห์ ยืดช้า ๆ ค้าง 10–30 วินาที ทำซ้ำ 3–5 ครั้ง</li><li>ลดเวลานั่งอยู่กับที่ ลุกเปลี่ยนอิริยาบถอย่างน้อย 10 นาทีในแต่ละชั่วโมง</li></ul></div>
+ <h3>คลังท่าและกิจกรรมสาธิต</h3><div class="grid exercise-library">
+  <article class="recipe"><div class="exercise-emoji">🚶‍♀️</div><h3>เดินเร็ว</h3><p>เริ่มเดินช้า ๆ เพื่ออบอุ่นร่างกาย จากนั้นเพิ่มความเร็วให้หัวใจเต้นแรงขึ้นและหายใจเร็วขึ้นอย่างต่อเนื่อง ก่อนลดความเร็วลงช่วงผ่อนคลาย</p><span class="tag">แอโรบิก</span></article>
+  <article class="recipe"><div class="exercise-emoji">💃</div><h3>เต้นแอโรบิก</h3><p>เลือกจังหวะและท่าที่ทำได้ ไม่ฝืนข้อหรือกล้ามเนื้อ เริ่มจากท่าง่ายและเคลื่อนไหวต่อเนื่องตามกำลัง</p><span class="tag">แอโรบิก</span></article>
+  <article class="recipe"><div class="exercise-emoji">🚴</div><h3>ปั่นจักรยาน</h3><p>เลือกเส้นทางปลอดภัย ปรับความเร็วตามสมรรถภาพ และเผื่อเวลาเดินช้าหรือเคลื่อนไหวเบา ๆ ก่อนและหลัง</p><span class="tag">แอโรบิก</span></article>
+  <article class="recipe"><div class="exercise-emoji">🧘</div><h3>โยคะ / ยืดเหยียด</h3><p>ยืดช้า ๆ จนรู้สึกตึงสบาย ไม่กระตุกหรือฝืน ค้างท่าประมาณ 10–30 วินาที ทำซ้ำ 3–5 ครั้ง</p><span class="tag">ความยืดหยุ่น</span></article>
+  <article class="recipe"><div class="exercise-emoji">🏋️</div><h3>ฝึกกล้ามเนื้อ</h3><p>เลือกฝึกกล้ามเนื้อขา สะโพก ท้อง หลัง อก คอ แขน บ่าและไหล่ ทำตามกำลังและพักระหว่างเซต</p><span class="tag">ความแข็งแรง</span></article>
+  <article class="recipe"><div class="exercise-emoji">🌿</div><h3>ทำสวน / งานบ้าน</h3><p>การขุดดิน รดน้ำต้นไม้ ทำสวน และงานบ้านเป็นกิจกรรมทางกายได้ เลือกความหนักให้เหมาะกับตนเอง</p><span class="tag">กิจกรรมทางกาย</span></article>
+ </div>
+ <div class="recipe"><h3>ท่าออกกำลังกายสาธิตสำหรับผู้สูงอายุ</h3><div class="exercise-demo-grid">
+<div class="exercise-demo"><b>1. เดินอยู่กับที่</b><p>ยืนใกล้พนักเก้าอี้หรือราวจับ ยกเท้าสลับซ้าย–ขวาช้า ๆ 1–3 นาที ตามกำลัง</p></div>
+<div class="exercise-demo"><b>2. ยกแขนขึ้น–ลง</b><p>นั่งหรือยืนหลังตรง ค่อย ๆ ยกแขนขึ้นเท่าที่สบาย แล้วลดลง ทำ 8–10 ครั้ง</p></div>
+<div class="exercise-demo"><b>3. เหยียดเข่าขณะนั่ง</b><p>นั่งบนเก้าอี้มั่นคง เหยียดเข่าทีละข้าง ค้างสั้น ๆ แล้ววางลง ทำข้างละ 8–10 ครั้ง</p></div>
+<div class="exercise-demo"><b>4. เขย่งปลายเท้า</b><p>จับพนักเก้าอี้ ยกส้นเท้าขึ้นช้า ๆ แล้ววางลง ทำ 8–10 ครั้ง ไม่กลั้นหายใจ</p></div>
+<div class="exercise-demo"><b>5. กางแขน–หมุนไหล่</b><p>หมุนไหล่เบา ๆ และกางแขนในช่วงที่ไม่เจ็บ ทำช้า ๆ 5–8 ครั้ง</p></div>
+<div class="exercise-demo"><b>6. ยืดน่อง</b><p>จับพนักเก้าอี้ ก้าวขาข้างหนึ่งไปด้านหลัง วางส้นเท้ากับพื้น ค้าง 10–20 วินาที สลับข้าง</p></div>
+</div><p class="sub">เป็นตัวอย่างท่าพื้นฐาน ไม่ใช่โปรแกรมเฉพาะบุคคล ให้ปรับตามการทรงตัวและโรคประจำตัว</p></div>
+<div class="recipe"><h3>การออกกำลังกายในผู้ป่วยความดันโลหิตสูง</h3><ul><li>ควรประเมินสุขภาพและปรึกษาบุคลากรทางการแพทย์ก่อนเริ่ม โดยเฉพาะผู้ที่ควบคุมความดันไม่ได้หรือมีโรคร่วม</li><li>เน้นกิจกรรมแอโรบิกระดับเบาถึงปานกลาง เช่น เดิน ปั่นจักรยานอยู่กับที่ หรือแกว่งแขนอย่างเหมาะสม</li><li>เริ่มจากช่วงเวลาสั้น ๆ แล้วค่อยเพิ่มระยะเวลาและความถี่ ไม่เร่งเพิ่มความหนักทันที</li><li>หลีกเลี่ยงการกลั้นหายใจ การเบ่งแรง และการยกน้ำหนักหนักมาก</li><li>อบอุ่นร่างกายก่อนและค่อย ๆ ผ่อนลงหลังออกกำลังกาย</li><li>หยุดทันทีเมื่อเจ็บแน่นหน้าอก หอบผิดปกติ หน้ามืด เวียนศีรษะ ใจสั่น หรือปวดศีรษะรุนแรง และขอความช่วยเหลือ</li><li>รับประทานยาควบคุมความดันตามแพทย์สั่ง ไม่หยุดยาเองเพราะออกกำลังกายแล้วรู้สึกดีขึ้น</li></ul><p class="source-note">สรุปประกอบจากเอกสาร “ออกกำลังกายความดัน” ที่ผู้ใช้เคยส่ง และคู่มือออกกำลังกายเพื่อสุขภาพ กรมอนามัย เน้นให้ปรับความหนักตามการประเมินรายบุคคล</p></div>
+<div class="recipe"><h3>⚠️ ข้อควรระวัง</h3><ul><li>ผู้สูงอายุควรออกกำลังกายแบบไม่หักโหม ใช้แรงพอเหมาะและค่อยเป็นค่อยไป</li><li>ผู้สูงอายุที่มีโรคประจำตัวควรปรึกษาแพทย์ก่อน และเลือกกิจกรรมให้เหมาะกับโรคและสภาพร่างกาย</li><li>หากหัวใจเต้นเร็ว ใจสั่น หรือเต้นไม่สม่ำเสมอ ให้หยุดออกกำลังกายและพบแพทย์</li><li>ผู้มีความดันโลหิตสูงควรปรึกษาแพทย์เพื่อกำหนดชนิดและระดับความหนักที่เหมาะสม</li></ul></div>
+ <p class="source-note">อ้างอิงคู่มือฯ หน้า 21–26 (หัวข้อ อ.ออกกำลังกาย) ระยะเวลาและความถี่แสดงตามเอกสารต้นฉบับ</p></div>
+</div>
+<div id="health-emotion" class="health-panel hidden"><div class="panel"> <h2>🧘 อ. อารมณ์</h2><p>คู่มือเน้นการรู้เท่าทันอารมณ์ สังเกตความเครียด และฝึกวิธีผ่อนคลายที่เหมาะกับตนเอง</p><div class="grid"><div class="recipe"><h3>🌬️ หายใจคลายเครียด</h3><p>หยุดพัก สูดลมหายใจเข้าลึก ๆ แล้วค่อย ๆ ผ่อนลมหายใจออก ทำซ้ำ 5 ครั้งตามแนวทางในคู่มือ</p></div><div class="recipe"><h3>🧠 นั่งสมาธิ</h3><p>เลือกจุดสนใจอย่างหนึ่ง เช่น การนับลมหายใจ และกลับมารับรู้ลมหายใจเมื่อใจวอกแวก</p></div><div class="recipe"><h3>🎵 ฟังเพลง / ทำกิจกรรม</h3><p>เลือกกิจกรรมที่ชอบ เช่น ฟังเพลง เต้น หรือทำกิจกรรมร่วมกับเพื่อนและคนในชุมชน</p></div><div class="recipe"><h3>🤝 พูดคุยกับคนใกล้ชิด</h3><p>ไม่เก็บตัวอยู่ลำพังเมื่อรู้สึกเศร้า ขอแรงสนับสนุนจากครอบครัว เพื่อน หรือคนที่ไว้ใจ</p></div></div><div class="recipe"><h3>เมื่อเริ่มรู้สึกเครียด</h3><ol><li>สังเกตว่าอะไรเป็นสาเหตุและร่างกายมีอาการอย่างไร</li><li>ยอมรับว่าอารมณ์เกิดขึ้นได้และค่อย ๆ คลายลง</li><li>ใช้ทักษะผ่อนคลาย เช่น การหายใจช้า ๆ หรือทำสมาธิ</li><li>แยกปัญหาที่แก้ไขได้และลงมือจัดการทีละเรื่อง ส่วนที่ควบคุมไม่ได้ให้ฝึกยอมรับ</li><li>ขอความช่วยเหลือจากคนรอบข้างเมื่อจำเป็น</li></ol></div><p class="source-note">อ้างอิงคู่มือฯ หน้า 27–31 (หัวข้อ อ.อารมณ์) หากมีความทุกข์รุนแรงต่อเนื่องหรือเสี่ยงทำร้ายตนเอง/ผู้อื่น ควรขอความช่วยเหลือจากบุคลากรสุขภาพทันที</p></div></div>
+<div id="health-weight" class="health-panel hidden"><div class="panel"><h2>ล. ลดอ้วน</h2><p>มุ่งควบคุมน้ำหนักให้อยู่ในเกณฑ์เหมาะสม ลดความเสี่ยงโรคไม่ติดต่อเรื้อรัง โดยเน้นปรับพฤติกรรมอย่างค่อยเป็นค่อยไป</p><div class="recipe"><h3>แนวทางดูแลน้ำหนัก</h3><ul><li>กินอาหารให้เหมาะสมกับพลังงานที่ใช้ เพิ่มผักและอาหารใยอาหารสูง</li><li>ลดเครื่องดื่มหวาน ขนมหวาน อาหารทอด และอาหารไขมันสูง</li><li>เคลื่อนไหวร่างกายสม่ำเสมอ เลือกกิจกรรมที่ทำได้ต่อเนื่อง</li><li>ติดตามน้ำหนักและรอบเอวเป็นระยะ ไม่ใช้วิธีอดอาหารหรือผลิตภัณฑ์ลดน้ำหนักที่เสี่ยง</li><li>ตั้งเป้าหมายเล็ก ๆ ที่ทำได้จริงและปรับต่อเนื่อง</li></ul></div><p class="source-note">หัวข้อลดอ้วนจัดทำเป็นเนื้อหาเสริมตามกรอบ 3 อ. 3 ล. ที่ผู้ใช้กำหนด ไม่ใช่หัวข้อในคู่มือ 3อ.2ส. ต้นฉบับ</p></div></div>
+<div id="health-smoking" class="health-panel hidden"><div class="panel"> <h2>🚭 ล. ลดบุหรี่</h2><p>หลีกเลี่ยงการทดลองสูบบุหรี่ ไม่สูบและหลีกเลี่ยงควันบุหรี่มือสอง</p><div class="recipe"><h3>แนวทางลด ละ เลิก ตามคู่มือ</h3><ul><li>กลุ่มที่ไม่เคยสูบ: หลีกเลี่ยงการทดลองสูบบุหรี่ในทุกสถานการณ์</li><li>กลุ่มที่สูบเป็นประจำหรือเป็นครั้งคราว: ลดจำนวนมวนและลดความถี่ ก่อนมุ่งสู่การเลิก</li><li>ตั้งใจจริง กำหนดวันที่เลิก และทิ้งอุปกรณ์ที่เกี่ยวข้อง</li><li>ขอกำลังใจจากคนรอบข้าง และปรึกษาหน่วยงานช่วยเหลือ</li><li>คู่มือระบุสายด่วนเลิกบุหรี่ 1600</li></ul></div><div class="recipe"><h3>ผลกระทบที่ควรรู้</h3><p>คู่มือกล่าวถึงผลกระทบต่อผู้สูบและคนรอบข้าง เช่น หัวใจเต้นเร็ว ความดันโลหิตสูง โรคหัวใจและหลอดเลือด โรคถุงลมโป่งพอง และมะเร็งหลายชนิด</p></div><p class="source-note">อ้างอิงคู่มือฯ หน้า 32–37 (หัวข้อ ส.สูบบุหรี่)</p></div></div>
+<div id="health-alcohol" class="health-panel hidden"><div class="panel"> <h2>🍺 ล. ลดสุรา</h2><p>แนวทางในคู่มือเน้นการหลีกเลี่ยงการทดลองดื่ม และการลด ละ เลิกเครื่องดื่มแอลกอฮอล์</p><div class="recipe"><h3>แนวทางปฏิบัติ</h3><ul><li>กลุ่มไม่ดื่ม: ไม่ทดลองดื่มและปฏิเสธเมื่อถูกชักชวน</li><li>กลุ่มที่ดื่มประจำหรือเป็นครั้งคราว: ลดปริมาณและลดความถี่ มุ่งสู่การเลิกดื่ม</li><li>หลีกเลี่ยงสถานการณ์หรือกลุ่มเพื่อนที่ชักชวนให้ดื่ม</li><li>ใช้เวลาว่างทำกิจกรรมที่เป็นประโยชน์ เช่น เล่นกีฬา หรือฟังเพลง</li><li>ขอแรงสนับสนุนจากครอบครัวและคนใกล้ชิด</li></ul></div><div class="recipe"><h3>ผลกระทบที่คู่มือกล่าวถึง</h3><p>การดื่มต่อเนื่องอาจส่งผลต่อสมอง หัวใจ กระเพาะอาหารและตับ รวมถึงเพิ่มความเสี่ยงอุบัติเหตุและปัญหาครอบครัว</p></div><p class="source-note">อ้างอิงคู่มือฯ หน้า 38–41 (หัวข้อ ส.ดื่มสุรา) ส่วนนี้สรุปแนวทางลด ละ เลิก โดยไม่ใช้ปริมาณการดื่มเป็นคำแนะนำ</p></div></div>
+<div id="health-videos" class="health-panel hidden"><div class="panel"><h2>▶️ วิดีโอสุขภาพและสาธิตการออกกำลังกาย</h2><p class="sub">วิดีโอจากแหล่งที่ผู้ดูแลคัดเลือกและเพิ่มเข้าระบบ สามารถเปิดดูหรือเล่นในหน้านี้เมื่อเป็นลิงก์ YouTube ที่รองรับ</p><div class="recipe"><h3>🎬 อยากเรียนรู้ท่าออกกำลังกาย</h3><p>เลือกวิดีโอสาธิตที่เหมาะกับวัยและสภาพร่างกาย เริ่มจากระดับเบา ทำช้า ๆ และหยุดทันทีเมื่อเจ็บหน้าอก หายใจลำบาก หน้ามืด หรือใจสั่นผิดปกติ</p><p class="sub">ขณะนี้ยังไม่มีวิดีโอที่ตรวจสอบแหล่งที่มาแล้ว ผู้ดูแลสามารถเพิ่ม URL วิดีโอที่ผ่านการคัดเลือกได้จากระบบหลังบ้าน</p></div><div id="healthVideoList"></div></div></div>
+<div class="panel"><h3>📚 แหล่งข้อมูล</h3><p class="note">กองสุขศึกษา กรมสนับสนุนบริการสุขภาพ กระทรวงสาธารณสุข. <i>คู่มือการดูแลสุขภาพตามหลัก 3อ.3ล. สำหรับแกนนำสุขภาพ</i>. เนื้อหาในแอปสรุปจากหัวข้อ 2.2 หน้า 8–41 ของคู่มือ</p></div>
+</section>
+<section id="admin" class="hidden">
+<div class="panel"><div class="row" style="justify-content:space-between"><h2>⚙️ ระบบผู้ดูแล</h2><button class="outline" id="adminLogout">ออกจากระบบ</button></div>
+<div class="recipe"><b>ข้อจำกัดของต้นแบบนี้</b><p>ข้อมูลผู้ดูแลและการตั้งค่าจัดเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น ยังไม่มีระบบบัญชีผู้ใช้หรือฐานข้อมูลออนไลน์ การตั้ง PIN ไม่ใช่ระบบรักษาความปลอดภัยระดับเซิร์ฟเวอร์</p><p class="sub">สูตรต้นฉบับ 50 เมนูเป็นข้อมูลอ่านอย่างเดียว แก้ไขได้เฉพาะข้อมูลกำกับ เช่น หมวดหมู่ คำค้น รูปปก และสถานะเผยแพร่</p></div>
+<div id="adminLogin"><h3>เข้าสู่ระบบผู้ดูแล</h3><label for="adminPin">PIN ผู้ดูแล 4–12 หลัก</label><input id="adminPin" inputmode="numeric" type="password" maxlength="12" placeholder="กรอก PIN"><button class="big" id="adminLoginBtn">เข้าสู่ระบบ</button><p class="sub" id="pinHint">การใช้งานครั้งแรกจะให้ตั้ง PIN ใหม่</p></div>
+<div id="adminDashboard" class="hidden">
+<div class="grid"><div class="recipe"><b>เมนูทั้งหมด</b><h2 id="adminCount">50</h2></div><div class="recipe"><b>เผยแพร่</b><h2 id="publishedCount">50</h2></div></div>
+<h3>จัดการข้อมูลกำกับเมนู</h3><label for="adminMenuSelect">เลือกเมนู</label><select id="adminMenuSelect" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit"></select>
+<div class="recipe"><p><b id="adminRecipeName">ชื่อเมนู</b></p><p class="sub">สูตร วัตถุดิบ เครื่องปรุง วิธีทำ และค่าโซเดียมไม่สามารถแก้ไขจากหน้านี้ได้</p></div>
+<label for="metaCategory">หมวดหมู่</label><input id="metaCategory" placeholder="เช่น แกง/ต้ม">
+<label for="metaTags">แท็ก (คั่นด้วยเครื่องหมายจุลภาค)</label><input id="metaTags" placeholder="เช่น ลดเค็ม, ไก่, อาหารเหนือ">
+<label for="metaKeywords">คำค้นเพิ่มเติม</label><input id="metaKeywords" placeholder="คำค้นที่ช่วยให้ค้นหาเมนูได้ง่ายขึ้น">
+<label for="metaImage">URL รูปภาพปก (เว้นว่างเพื่อใช้รูปเดิม)</label><input id="metaImage" placeholder="https://...">
+<label class="row" style="margin:8px 0"><input id="metaPublished" type="checkbox" style="width:auto;margin:0"> เผยแพร่เมนูนี้</label>
+<button class="big" id="saveMeta">บันทึกข้อมูลกำกับ</button><p id="adminStatus" class="sub" aria-live="polite"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>จัดการเนื้อหาความรู้และวิดีโอ</h3><p class="sub">เพิ่มรายการลิงก์ความรู้หรือวิดีโอได้ โดยไม่แก้ไขเนื้อหาสูตรอาหาร</p>
+<label for="contentType">ประเภทเนื้อหา</label><select id="contentType" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit"><option value="knowledge">ความรู้สุขภาพ</option><option value="video">วิดีโอ</option></select>
+<label for="contentTitle">ชื่อเรื่อง</label><input id="contentTitle" placeholder="ชื่อบทความหรือวิดีโอ">
+<label for="contentUrl">ลิงก์ URL</label><input id="contentUrl" placeholder="https://..."><p class="sub">หากเป็น YouTube URL ระบบจะแสดงตัวเล่นในหน้าวิดีโอสุขภาพ หากเป็นเว็บไซต์อื่นจะแสดงปุ่มเปิดแหล่งวิดีโอ</p>
+<button class="secondary" id="addContent">เพิ่มรายการ</button><div id="contentList"></div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3>สำรองและกู้คืนข้อมูลกำกับ</h3><div class="row"><button class="secondary" id="exportAdmin">ส่งออกข้อมูลสำรอง</button><button class="outline" id="importAdminBtn">นำเข้าข้อมูลสำรอง</button><input id="importAdminFile" type="file" accept="application/json,.json" class="hidden"></div><p class="sub">สำรองเฉพาะข้อมูลกำกับเมนูและรายการความรู้/วิดีโอ ไม่รวมสูตรต้นฉบับหรือไฟล์ภาพ</p>
+</div></div></section>
+<section id="detail" class="hidden"><div class="panel" id="detailContent"></div></section>
+<div class="lightbox" id="ingredientLightbox" role="dialog" aria-modal="true" aria-label="ภาพประกอบขยาย"><button id="closeLightbox" aria-label="ปิด">×</button><img id="lightboxImage" alt="ภาพวัตถุดิบขยาย"></div>
+<div class="footer">กินดี มีสุ่ม · ต้นแบบนวัตกรรมส่งเสริมการเลือกอาหารลดเค็ม<br>ข้อมูลโซเดียมของแต่ละสูตรต้องคำนวณและตรวจสอบก่อนนำไปใช้จริง</div>
+</main>
+<script src="menus.js"></script>
+<script>
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+let currentPage='home', currentMenu=null;
+const META_KEY='kindee-admin-meta-v1', CONTENT_KEY='kindee-admin-content-v1', PIN_KEY='kindee-admin-pin-v1', SESSION_KEY='kindee-admin-session-v1';
+function readStore(k, fallback){try{return JSON.parse(localStorage.getItem(k)||JSON.stringify(fallback))}catch(e){return fallback}}
+let adminMeta=readStore(META_KEY,{}), adminContent=readStore(CONTENT_KEY,[]);
+
+let favorites=[];try{const stored=JSON.parse(localStorage.getItem('kindee-favs')||'[]');favorites=Array.isArray(stored)?stored:[]}catch(e){favorites=[]}
+function showPage(page){currentPage=page;$('#mainNav').classList.remove('home-nav-hidden');['home','search','all','favs','health','admin','detail'].forEach(p=>$('#'+p).classList.toggle('hidden',p!==page));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='favs')renderFavs();if(page==='all')renderList(visibleMenus(),'#allResults');if(page==='admin')initAdmin();}
+function visibleMenus(){return MENUS.filter(m=>getMeta(m.id).published!==false)}
+function card(m){return `<div class="item"><div class="foodicon"><img src="${getMeta(m.id).image||m.image}" alt="${m.name}" loading="lazy"></div><div style="flex:1"><b>${m.name}</b><div class="sub">${getMeta(m.id).category||m.category} · ${m.sodium_label}</div><div class="note">${m.ingredients.split("\n").slice(0,2).join(" · ")}</div></div><button data-open="${m.id}">ดูสูตร</button></div>`}
+function renderList(list,target){$(target).innerHTML=list.length?list.map(card).join(''):'<p class="sub">ไม่พบเมนู ลองค้นหาคำอื่น</p>';bindOpen();}
+function bindOpen(){$$('button[data-open]').forEach(b=>b.onclick=()=>openDetail(MENUS.find(m=>m.id===b.dataset.open)));}
+function openDetail(m){
+ currentMenu=m;showPage('detail');const saved=favorites.includes(m.id);
+ const lines=s=>(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+ const cleanStep=x=>x.replace(/^\s*\d+[.)、]\s*/, '');
+ const ingredientKey=(text)=>{
+  const t=(text||'').toLocaleLowerCase('th').replace(/[๐-๙]/g,c=>String('๐๑๒๓๔๕๖๗๘๙'.indexOf(c))).replace(/\s+/g,' ').trim();
+  // Exact ingredient names only: never substitute a visually similar but different ingredient.
+  const rules=[
+   [/น้ำมันรำข้าว|นํ้ามันรําข้าว/,'rice-bran-oil'],[/นํ้ามันงา|น้ำมันงา/,'cooking-oil'],[/นํ้ามัน\s*[0-9]|น้ำมัน\s*[0-9]/,'cooking-oil'],[/น้ำมันงา|น้ำมันพืช|น้ำมันถั่วเหลือง|น้ำมันปรุงอาหาร|น้ำมันสำหรับผัด|น้ำมัน/,'cooking-oil'],
+   [/น้ำปลา|นํ้าปลา/,'fish-sauce'],[/ซีอิ๊วขาว|ซีอิ๊วดำ|ซีอิ๊ว|ซอสถั่วเหลือง/,'soy-sauce'],[/น้ำเปล่า|น้ำสะอาด|นํ้าเปล่า|นํ้าสะอาด|^น้ำ\s*[0-9๐-๙]|^นํ้า\s*[0-9๐-๙]/,'water'],
+   [/เกลือ/,'salt'],[/น้ำตาล|นํ้าตาล/,'sugar'],[/พริกไทย/,'pepper'],[/พริกแกง|น้ำพริกแกง|นํ้าพริกแกง|เครื่องแกง/,'curry-paste'],[/ซอสหอยนางรม|น้ำมันหอย/,'oyster-sauce'],[/ผงปรุงรส|ผงชูรส|รสดี|ซุปก้อน/,'seasoning-powder'],[/พริกป่น|พริกแห้งป่น/,'chili-flakes'],[/กะปิ/,'shrimp-paste'],[/กะทิ/,'coconut-milk'],
+   [/น้ำมันงา|นํ้ามันงา/,'cooking-oil'],[/นํ้ามัน\s*[0-9]|น้ำมัน\s*[0-9]/,'cooking-oil'],
+   [/ผักพื้นเมืองรวม|ผักพื้นเมือง/,'local-greens'],[/ขนุนอ่อนต้ม|ขนุนอ่อน/,'young-jackfruit'],[/บวบ/,'sponge-gourd'],[/ผักเชียงดา/,'chiang-da'],[/ผักกาดดอง/,'pickled-mustard-greens'],[/ผักลวก|ผักสดหรือลวก|ผักสด/,'mixed-fresh-greens'],[/ผักต้ม/,'boiled-greens'],[/ข่า/,'galangal'],[/มะเขือยาว/,'thai-eggplant'],[/หอมใหญ่/,'onion'],[/งาขาว/,'sesame-seeds'],[/บอนต้มสุก|บอน/,'taro-stems'],[/แตงกวา/,'cucumber'],[/นมไขมันต่ำ|นมไขมันตํ่า/,'low-fat-milk'],[/เส้นข้าวซอย/,'khao-soi-noodles'],[/ดอกงิ้วแห้ง|ดอกงิ้ว/,'dried-ngiew'],[/วุ้นเส้น/,'glass-noodles'],[/ขนุนอ่อนต้ม|ขนุนอ่อน/,'young-jackfruit'],[/บวบ/,'sponge-gourd'],[/ผักเชียงดา/,'chiang-da'],[/ผักกาดดอง/,'pickled-mustard-greens'],[/ผักลวก|ผักสดหรือลวก|ผักสด/,'mixed-fresh-greens'],[/ผักต้ม/,'boiled-greens'],[/ข่า/,'galangal'],[/มะเขือยาว/,'thai-eggplant'],[/หอมใหญ่/,'onion'],[/งาขาว/,'sesame-seeds'],[/บอนต้มสุก|บอน/,'taro-stems'],[/แตงกวา/,'cucumber'],[/นมไขมันต่ำ|นมไขมันตํ่า/,'low-fat-milk'],[/เส้นข้าวซอย/,'khao-soi-noodles'],[/ดอกงิ้วแห้ง|ดอกงิ้ว/,'dried-ngiew'],[/วุ้นเส้น/,'glass-noodles'],
+   [/ฟักเขียว|ฟัก/,'winter-melon'],[/ข้าวโพดอ่อน/,'baby-corn'],[/กุ้ง|กุ้งสด|กุ้งแห้ง/,'shrimp'],[/ไข่ไก่|ไข่เป็ด|ไข่/,'egg'],[/หมู|เนื้อหมู/,'pork'],[/กะหล่ำปลี/,'cabbage'],[/แครอท|แคร์รอต/,'carrot'],[/มะเขือเทศ/,'tomato'],[/ผักชี/,'coriander'],[/ต้นหอม/,'scallions-fresh'],[/ขึ้นฉ่าย/,'celery'],[/ชะอม/,'cha-om'],[/ผักกาดขาว/,'napa-cabbage'],[/ผักกาดหอม/,'leafy-greens'],[/ผักกาดเขียว/,'leafy-greens'],[/อกไก่|เนื้อไก่|ไก่/,'chicken'],[/ปลานิล|ปลาทู|ปลาช่อน|เนื้อปลา|ปลา/,'fish'],[/มะเขือเปราะ/,'eggplant'],[/ถั่วฝักยาว/,'long-beans'],[/ฟักทอง/,'pumpkin'],[/เห็ด/,'mushrooms'],[/หน่อไม้/,'bamboo-shoots'],[/เต้าหู้/,'tofu'],[/กระเทียม/,'garlic'],[/หอมแดง/,'shallots'],[/พริก/,'chili'],[/ตะไคร้/,'lemongrass'],[/ขมิ้น/,'turmeric'],[/ใบมะกรูด/,'kaffir-lime-leaves'],[/ใบชะพลู/,'betel-leaves'],[/โหระพา|กะเพรา/,'thai-basil'],[/ผักชีลาว/,'dill'],[/ต้นหอม/,'scallions'],[/มะนาว/,'lime-fresh'],[/มะขามเปียก|น้ำมะขาม|มะขาม/,'tamarind'],[/ขิง/,'ginger'],[/ขนมจีน|เส้นหมี่|เส้นก๋วยเตี๋ยว/,'rice-noodles'],[/ข้าวคั่ว|ข้าวคั่วไม่ใส่เกลือ/,'toasted-rice-powder'],[/น้ำใบย่านาง|ใบย่านาง|ย่านาง/,'yanang-juice'],[/กะหล่ำปลี/,'cabbage'],[/ข้าวกล้อง/,'brown-rice']
+  ];
+  for(const [re,key] of rules)if(re.test(t))return key;
+  return null;
+ };
+ const ingredientList=(items,kind)=>items.length?`<ul class="ingredient-text-list">${items.map(x=>`<li><span class="ingredient-bullet">✦</span><span>${x}</span></li>`).join('')}</ul>`:'<p class="sub">เอกสารต้นฉบับไม่ได้ระบุข้อมูลในส่วนนี้</p>';
+ $('#detailContent').innerHTML=`
+ <button class="outline" id="backBtn">← กลับไปยังรายการอาหาร</button>
+ <div class="detail-hero"><img src="${getMeta(m.id).image||m.image}" alt="ภาพอาหาร ${m.name}"><div class="detail-heading"><span class="detail-kicker">${getMeta(m.id).category||m.category}</span><h2>${m.name}</h2><span style="font-size:13px">เมนูอาหารสุขภาพ · ${m.id}</span></div></div>
+ <div class="sodium-card"><div class="sodium-icon">🧂</div><div><div class="sub">ปริมาณโซเดียมตามเอกสารต้นฉบับ</div><div class="sodium-value">${m.sodium_label}</div></div></div>
+ <section class="detail-section ingredient-detail"><h3 class="section-title"><span class="section-icon">🥬</span>วัตถุดิบ</h3>${ingredientList(lines(m.ingredients),'ingredient')}</section>
+ <section class="detail-section ingredient-detail"><h3 class="section-title"><span class="section-icon">🧂</span>เครื่องปรุง</h3>${ingredientList(lines(m.seasonings),'seasoning')}</section>
+ <section class="detail-section method-detail"><h3 class="section-title"><span class="section-icon">👩‍🍳</span>วิธีการทำ</h3><ol class="method-list">${lines(m.method).map(step=>`<li>${cleanStep(step)}</li>`).join('')}</ol></section>
+ <div class="source-note">ข้อมูลสูตรอาหารและปริมาณโซเดียมถอดตามเอกสารต้นฉบับ “กินดีมีสุ่ม.pdf” หน้า ${m.source_page} โดยไม่ปรับเปลี่ยนสูตร</div>
+ <div class="detail-actions"><button class="big" id="favBtn">${saved?'♥ บันทึกแล้ว':'♡ บันทึกเมนูโปรด'}</button><button class="secondary" id="shareBtn">แชร์เมนูนี้</button></div>`;
+ $$('#detailContent [data-zoom]').forEach(btn=>btn.onclick=()=>{const box=$('#ingredientLightbox');$('#lightboxImage').src=btn.dataset.zoom;$('#lightboxImage').alt=btn.dataset.label||'ภาพวัตถุดิบ';box.classList.add('open')});
+ $('#backBtn').onclick=()=>showPage('all');
+ $('#favBtn').onclick=()=>{favorites=saved?favorites.filter(x=>x!==m.id):[...favorites,m.id];localStorage.setItem('kindee-favs',JSON.stringify(favorites));openDetail(m)};
+ $('#shareBtn').onclick=async()=>{const text=`${m.name}\n${m.sodium_label}\n\nวัตถุดิบ\n${m.ingredients}\n\nเครื่องปรุง\n${m.seasonings}\n\nวิธีการทำ\n${m.method}`;if(navigator.share){try{await navigator.share({title:m.name,text})}catch(e){}}else if(navigator.clipboard){await navigator.clipboard.writeText(text);alert('คัดลอกรายละเอียดเมนูแล้ว')}};
+}
+let randomTimer=null;
+function randomMenu(){
+ const pool=visibleMenus();const box=$('#result');
+ if(!pool.length){box.classList.remove('hidden');box.innerHTML='<p>ยังไม่มีเมนูที่เผยแพร่</p>';return;}
+ clearTimeout(randomTimer);
+ box.classList.remove('hidden');box.classList.add('result-pop');
+ box.innerHTML=`<div class="shake-stage" role="status" aria-live="polite"><div class="shake-art"><img src="images/home/fortune-grand.png" alt="กระบอกเซียมซีลายไทยขนาดใหญ่กำลังเขย่า"></div><h3>กำลังเขย่าเซียมซี...</h3><p class="sub">ไม้เซียมซีกำลังสั่นไหว ลุ้นเมนูสุขภาพของคุณ ✨</p></div>`;
+ 
+ randomTimer=setTimeout(()=>{
+  const m=pool[Math.floor(Math.random()*pool.length)];
+  box.innerHTML=`<button class="result-close" id="closeResult" aria-label="ปิดผลเซียมซี">×</button><div style="clear:both"></div><span class="tag">✨ ผลเซียมซีที่ได้รับ</span><img class="result-food" src="${getMeta(m.id).image||m.image}" alt="${m.name}"><h2>${m.name}</h2><p class="sub">${m.category} · ${m.sodium_label}</p><p>${m.ingredients.split('\n').slice(0,3).join(' · ')}</p><button class="secondary" id="showRecipe">ดูวัตถุดิบและวิธีทำ</button> <button class="outline" id="again">เขย่าเซียมซีอีกครั้ง</button>`;
+  $('#showRecipe').onclick=()=>{box.classList.remove('result-pop');openDetail(m)};$('#again').onclick=randomMenu;$('#closeResult').onclick=()=>{box.classList.remove('result-pop');box.classList.add('hidden')};
+ },1250);
+}
+function renderFavs(){const list=MENUS.filter(m=>favorites.includes(m.id));if(!list.length){$('#favResults').innerHTML='<div class="recipe"><h3>ยังไม่มีเมนูโปรด</h3><p>กดปุ่ม ♡ บันทึกเมนูโปรด ในหน้าสูตรอาหาร เพื่อเก็บเมนูที่ชอบไว้ที่นี่</p><button class="secondary" id="browseMenus">เลือกดูเมนูอาหาร</button></div>';$('#browseMenus').onclick=()=>showPage('all');return;}renderList(list,'#favResults');}
+function searchNow(){const q=$('#searchInput').value.trim().toLocaleLowerCase('th');const list=visibleMenus().filter(m=>(m.name+' '+m.ingredients+' '+m.seasonings+' '+m.category+' '+(getMeta(m.id).keywords||'')+' '+(getMeta(m.id).tags||'')).toLocaleLowerCase('th').includes(q));renderList(list,'#searchResults');}
+function allSearch(){const q=$('#allInput').value.trim().toLocaleLowerCase('th');renderList(visibleMenus().filter(m=>(m.name+' '+m.ingredients+' '+m.seasonings+' '+m.category+' '+(getMeta(m.id).keywords||'')+' '+(getMeta(m.id).tags||'')).toLocaleLowerCase('th').includes(q)),'#allResults');}
+$('#closeLightbox').onclick=()=>$('#ingredientLightbox').classList.remove('open');
+$('#ingredientLightbox').onclick=e=>{if(e.target.id==='ingredientLightbox')e.currentTarget.classList.remove('open')};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#ingredientLightbox').classList.remove('open')});
+$$('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$$('[data-goto]').forEach(b=>b.onclick=()=>showPage(b.dataset.goto));
+$('#randomBtn').onclick=randomMenu;const fortuneArt=$('#fortuneArtBtn');if(fortuneArt)fortuneArt.onclick=randomMenu;$('#searchInput').addEventListener('input',searchNow);$('#allInput').addEventListener('input',allSearch);
+renderList(visibleMenus(),'#allResults');searchNow();
+function renderDailyRecommendation(){
+ const list=visibleMenus(); const box=$('#dailyRecommendation'); if(!box||!list.length)return;
+ const now=new Date(); const day=Math.floor((Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-Date.UTC(now.getFullYear(),0,0))/86400000);
+ const chosen=list[day%list.length]; box.innerHTML=card(chosen); bindOpen();
+}
+renderDailyRecommendation();
+
+// Admin metadata manager: source recipe fields are intentionally read-only.
+function getMeta(id){return adminMeta[id]||{}}
+function adminAuthed(){return sessionStorage.getItem(SESSION_KEY)==='yes'}
+function initAdmin(){const hasPin=!!localStorage.getItem(PIN_KEY);$('#adminLogin').classList.toggle('hidden',adminAuthed());$('#adminDashboard').classList.toggle('hidden',!adminAuthed());$('#adminLogout').classList.toggle('hidden',!adminAuthed());$('#pinHint').textContent=hasPin?'กรอก PIN ที่ตั้งไว้ในเบราว์เซอร์นี้':'ครั้งแรกให้ตั้ง PIN ใหม่ 4–12 หลัก';if(adminAuthed())renderAdmin();}
+function renderAdmin(){const sel=$('#adminMenuSelect');const prior=sel.value;sel.innerHTML=MENUS.map(m=>`<option value="${m.id}">${m.id} · ${m.name}</option>`).join('');sel.value=MENUS.some(m=>m.id===prior)?prior:MENUS[0].id;$('#adminCount').textContent=MENUS.length;$('#publishedCount').textContent=MENUS.filter(m=>getMeta(m.id).published!==false).length;loadMetaForm();renderContentList();}
+function loadMetaForm(){const m=MENUS.find(x=>x.id===$('#adminMenuSelect').value)||MENUS[0],v=getMeta(m.id);$('#adminRecipeName').textContent=`${m.id} · ${m.name}`;$('#metaCategory').value=v.category??m.category;$('#metaTags').value=v.tags||'';$('#metaKeywords').value=v.keywords||'';$('#metaImage').value=v.image||'';$('#metaPublished').checked=v.published!==false;}
+$('#adminLoginBtn').onclick=()=>{const pin=$('#adminPin').value.trim();if(!/^\d{4,12}$/.test(pin)){alert('กรุณากรอก PIN ตัวเลข 4–12 หลัก');return}const existing=localStorage.getItem(PIN_KEY);if(!existing){localStorage.setItem(PIN_KEY,pin);sessionStorage.setItem(SESSION_KEY,'yes');$('#adminPin').value='';initAdmin();alert('ตั้ง PIN เรียบร้อย โปรดเก็บ PIN ไว้ในที่ปลอดภัย')}else if(pin===existing){sessionStorage.setItem(SESSION_KEY,'yes');$('#adminPin').value='';initAdmin()}else alert('PIN ไม่ถูกต้อง')};
+$('#adminLogout').onclick=()=>{sessionStorage.removeItem(SESSION_KEY);initAdmin()};$('#adminMenuSelect').onchange=loadMetaForm;
+$('#saveMeta').onclick=()=>{if(!adminAuthed())return;const id=$('#adminMenuSelect').value;adminMeta[id]={category:$('#metaCategory').value.trim(),tags:$('#metaTags').value.trim(),keywords:$('#metaKeywords').value.trim(),image:$('#metaImage').value.trim(),published:$('#metaPublished').checked};localStorage.setItem(META_KEY,JSON.stringify(adminMeta));$('#adminStatus').textContent='บันทึกข้อมูลกำกับแล้ว · สูตรต้นฉบับไม่ได้เปลี่ยน';renderAdmin();};
+$('#addContent').onclick=()=>{if(!adminAuthed())return;const title=$('#contentTitle').value.trim(),url=$('#contentUrl').value.trim(),type=$('#contentType').value;if(!title||!/^https?:\/\//i.test(url)){alert('กรุณากรอกชื่อเรื่องและ URL ที่ขึ้นต้นด้วย http:// หรือ https://');return}adminContent.push({id:'C'+Date.now(),type,title,url});localStorage.setItem(CONTENT_KEY,JSON.stringify(adminContent));$('#contentTitle').value='';$('#contentUrl').value='';renderContentList();renderHealthVideos()};
+function renderContentList(){const el=$('#contentList');if(!el)return;el.innerHTML=adminContent.length?adminContent.map(c=>`<div class="item"><div style="flex:1"><b>${escapeAdmin(c.title)}</b><div class="sub">${c.type==='video'?'วิดีโอ':'ความรู้'} · ${escapeAdmin(c.url)}</div></div><button data-delcontent="${c.id}">ลบ</button></div>`).join(''):'<p class="sub">ยังไม่มีรายการเนื้อหาเพิ่มเติม</p>';el.querySelectorAll('[data-delcontent]').forEach(b=>b.onclick=()=>{adminContent=adminContent.filter(c=>c.id!==b.dataset.delcontent);localStorage.setItem(CONTENT_KEY,JSON.stringify(adminContent));renderContentList();renderHealthVideos()})}
+function escapeAdmin(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('#exportAdmin').onclick=()=>{const data={version:1,exportedAt:new Date().toISOString(),metadata:adminMeta,content:adminContent};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='kindee-admin-backup.json';a.click();URL.revokeObjectURL(url)};
+$('#importAdminBtn').onclick=()=>$('#importAdminFile').click();$('#importAdminFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d||typeof d.metadata!=='object'||!Array.isArray(d.content))throw Error('รูปแบบไฟล์ไม่ถูกต้อง');adminMeta=d.metadata;adminContent=d.content;localStorage.setItem(META_KEY,JSON.stringify(adminMeta));localStorage.setItem(CONTENT_KEY,JSON.stringify(adminContent));renderAdmin();renderHealthVideos();alert('นำเข้าข้อมูลสำรองแล้ว')}catch(err){alert('ไม่สามารถนำเข้าได้: '+err.message)}e.target.value=''};
+
+
+function showHealthTab(tab){document.querySelectorAll('.health-panel').forEach(el=>el.classList.toggle('hidden',el.id!=='health-'+tab));document.querySelectorAll('[data-health-tab]').forEach(b=>b.classList.toggle('active',b.dataset.healthTab===tab));}
+document.querySelectorAll('[data-health-tab]').forEach(b=>b.addEventListener('click',()=>showHealthTab(b.dataset.healthTab)));
+document.querySelectorAll('.health-poster,.health-info-card img').forEach(img=>{img.addEventListener('click',()=>{const box=$('#ingredientLightbox');$('#lightboxImage').src=img.currentSrc||img.src;$('#lightboxImage').alt=img.alt||'อินโฟกราฟิกสุขภาพ';box.classList.add('open')})});
+function safeHttpUrl(v){try{const u=new URL(String(v||''));return ['http:','https:'].includes(u.protocol)?u.href:'#'}catch(e){return '#'}}
+function youtubeEmbed(v){try{const u=new URL(v);if(u.hostname==='youtu.be')return u.pathname.slice(1).split('/')[0];if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)){if(u.pathname==='/watch')return u.searchParams.get('v');if(u.pathname.startsWith('/embed/'))return u.pathname.split('/')[2];if(u.pathname.startsWith('/shorts/'))return u.pathname.split('/')[2]}}catch(e){}return ''}
+function renderHealthVideos(){const el=document.querySelector('#healthVideoList');if(!el)return;const items=readStore(CONTENT_KEY,[]).filter(x=>x.type==='video');el.innerHTML=items.length?items.map(x=>{const id=youtubeEmbed(x.url),safe=safeHttpUrl(x.url);return `<article class="video-card"><b>${escapeAdmin(x.title)}</b><div class="video-frame">${id&&/^[A-Za-z0-9_-]{6,20}$/.test(id)?`<iframe src="https://www.youtube-nocookie.com/embed/${id}" title="${escapeAdmin(x.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`:`<div class="video-placeholder"><div><span>▶️</span>เปิดวิดีโอจากแหล่งภายนอก</div></div>`}</div><p>สื่อสุขภาพที่ผู้ดูแลเพิ่ม · โปรดพิจารณาความเหมาะสมก่อนทำตาม</p><a class="tag" href="${safe}" target="_blank" rel="noopener">เปิดแหล่งวิดีโอ ↗</a></article>`}).join(''):'<div class="recipe"><h3>ยังไม่มีวิดีโอที่เผยแพร่</h3><p>ผู้ดูแลสามารถเพิ่ม URL YouTube ผ่านระบบหลังบ้าน วิดีโอที่เป็น YouTube จะแสดงตัวเล่นในหน้านี้</p></div>'}
+showHealthTab('food');renderHealthVideos();
+
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
